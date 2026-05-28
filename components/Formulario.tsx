@@ -184,7 +184,7 @@ export default function Formulario() {
 
       if (
         !formData.email ||
-        !formData.whatsapp
+        !formData.telefone
       ) {
         alert('Preencha os campos obrigatórios.')
         return
@@ -588,19 +588,12 @@ export default function Formulario() {
             />
 
             <Input
-              label="Telefone"
-              name="telefone"
-              value={formData.telefone}
-              onChange={handleChange}
-            />
-
-            <Input
-              label="WhatsApp"
-              name="whatsapp"
-              value={formData.whatsapp}
-              onChange={handleChange}
-              required
-            />
+  label="Telefone"
+  name="telefone"
+  value={formData.telefone}
+  onChange={handleChange}
+  required
+/>
 
           </div>
 
@@ -763,3 +756,11 @@ function Select({
     </div>
   )
 }
+
+
+
+
+
+
+
+
