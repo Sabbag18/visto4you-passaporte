@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import InputMask from 'react-input-mask'
 import ProgressBar from './ProgressBar'
 
 const etapas = [
@@ -16,11 +15,9 @@ const etapas = [
 export default function Formulario() {
 
   const [step, setStep] = useState(1)
-
   const [loading, setLoading] = useState(false)
 
   const [nomesAnteriores, setNomesAnteriores] = useState<any[]>([])
-
   const [novoNomeAnterior, setNovoNomeAnterior] = useState('')
   const [motivoMudanca, setMotivoMudanca] = useState('')
 
@@ -149,7 +146,7 @@ export default function Formulario() {
           !formData.tipoAutorizacao
         )
       ) {
-        alert('Preencha os dados do responsável.')
+        alert('Preencha os dados obrigatórios do menor.')
         return
       }
 
@@ -272,7 +269,6 @@ export default function Formulario() {
               name="cpf"
               value={formData.cpf}
               onChange={handleChange}
-              mask="999.999.999-99"
               required
             />
 
@@ -385,7 +381,6 @@ export default function Formulario() {
                   name="cpfResponsavel"
                   value={formData.cpfResponsavel}
                   onChange={handleChange}
-                  mask="999.999.999-99"
                   required
                 />
 
@@ -465,6 +460,195 @@ export default function Formulario() {
 
         )}
 
+        {step === 2 && (
+
+          <div className="grid md:grid-cols-2 gap-5">
+
+            <Select
+              label="Tipo de documento"
+              name="tipoDocumento"
+              value={formData.tipoDocumento}
+              onChange={handleChange}
+              options={[
+                'RG',
+                'Certidão de nascimento',
+              ]}
+              required
+            />
+
+            <Input
+              label="Número do documento"
+              name="numeroDocumento"
+              value={formData.numeroDocumento}
+              onChange={handleChange}
+              required
+            />
+
+            <Input
+              label="Órgão emissor"
+              name="orgaoEmissor"
+              value={formData.orgaoEmissor}
+              onChange={handleChange}
+            />
+
+            <Input
+              label="UF do documento"
+              name="ufRg"
+              value={formData.ufRg}
+              onChange={handleChange}
+            />
+
+            <Input
+              label="Data de emissão"
+              type="date"
+              name="dataEmissaoRg"
+              value={formData.dataEmissaoRg}
+              onChange={handleChange}
+            />
+
+          </div>
+
+        )}
+
+        {step === 3 && (
+
+          <div className="grid md:grid-cols-2 gap-5">
+
+            <Input
+              label="CEP"
+              name="cep"
+              value={formData.cep}
+              onChange={handleChange}
+              onBlur={(e: any) => buscarCep(e.target.value)}
+              required
+            />
+
+            <Input
+              label="Endereço"
+              name="endereco"
+              value={formData.endereco}
+              onChange={handleChange}
+              required
+            />
+
+            <Input
+              label="Número"
+              name="numero"
+              value={formData.numero}
+              onChange={handleChange}
+              required
+            />
+
+            <Input
+              label="Complemento"
+              name="complemento"
+              value={formData.complemento}
+              onChange={handleChange}
+            />
+
+            <Input
+              label="Bairro"
+              name="bairro"
+              value={formData.bairro}
+              onChange={handleChange}
+              required
+            />
+
+            <Input
+              label="Cidade"
+              name="cidade"
+              value={formData.cidade}
+              onChange={handleChange}
+              required
+            />
+
+            <Input
+              label="Estado"
+              name="estado"
+              value={formData.estado}
+              onChange={handleChange}
+              required
+            />
+
+          </div>
+
+        )}
+
+        {step === 4 && (
+
+          <div className="grid md:grid-cols-2 gap-5">
+
+            <Input
+              label="Email"
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              required
+            />
+
+            <Input
+              label="Telefone"
+              name="telefone"
+              value={formData.telefone}
+              onChange={handleChange}
+            />
+
+            <Input
+              label="WhatsApp"
+              name="whatsapp"
+              value={formData.whatsapp}
+              onChange={handleChange}
+              required
+            />
+
+          </div>
+
+        )}
+
+        {step === 5 && (
+
+          <div className="grid md:grid-cols-2 gap-5">
+
+            <Select
+              label="Já possui passaporte?"
+              name="possuiPassaporte"
+              value={formData.possuiPassaporte}
+              onChange={handleChange}
+              options={[
+                'Sim',
+                'Não',
+              ]}
+              required
+            />
+
+            {formData.possuiPassaporte === 'Sim' && (
+              <>
+
+                <Input
+                  label="Número do passaporte"
+                  name="numeroPassaporte"
+                  value={formData.numeroPassaporte}
+                  onChange={handleChange}
+                  required
+                />
+
+                <Input
+                  label="Validade do passaporte"
+                  type="date"
+                  name="validadePassaporte"
+                  value={formData.validadePassaporte}
+                  onChange={handleChange}
+                  required
+                />
+
+              </>
+            )}
+
+          </div>
+
+        )}
+
       </motion.div>
 
       <div className="flex justify-between mt-10">
@@ -509,7 +693,6 @@ export default function Formulario() {
 function Input({
   label,
   required,
-  mask,
   ...props
 }: any) {
 
@@ -526,37 +709,11 @@ function Input({
 
       </label>
 
-      {mask ? (
-
-        <InputMask
-          mask={mask}
-          value={props.value}
-          onChange={props.onChange}
-        >
-
-          {(inputProps: any) => (
-
-            <input
-              {...inputProps}
-              type={props.type || 'text'}
-              name={props.name}
-              required={required}
-              className="w-full bg-[#050528] border border-white/10 rounded-xl p-4 outline-none focus:border-[#C60018] transition"
-            />
-
-          )}
-
-        </InputMask>
-
-      ) : (
-
-        <input
-          {...props}
-          required={required}
-          className="w-full bg-[#050528] border border-white/10 rounded-xl p-4 outline-none focus:border-[#C60018] transition"
-        />
-
-      )}
+      <input
+        {...props}
+        required={required}
+        className="w-full bg-[#050528] border border-white/10 rounded-xl p-4 outline-none focus:border-[#C60018] transition"
+      />
 
     </div>
   )
@@ -606,5 +763,3 @@ function Select({
     </div>
   )
 }
-
-
